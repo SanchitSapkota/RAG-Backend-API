@@ -4,8 +4,6 @@ A modular backend system built with **FastAPI** that provides document ingestion
 
 The system allows users to upload PDF/TXT documents, extract and chunk their content, generate vector embeddings, store them in Qdrant, and ask questions using a local LLM. It also supports multi-turn conversations through Redis and can detect and process interview-booking requests.
 
----
-
 ## Features
 
 ### Document Ingestion
@@ -58,35 +56,3 @@ The project includes automated tests covering:
 - Booking repository
 - Chat API
 - Document API
-
----
-
-## Architecture
-
-```text
-                    ┌─────────────────────┐
-                    │      FastAPI        │
-                    │      REST API       │
-                    └──────────┬──────────┘
-                               │
-                ┌──────────────┴──────────────┐
-                │                             │
-        Document API                     Chat API
-                │                             │
-                ▼                             ▼
-       Document Service                 RAG Service
-                │                             │
-       ┌────────┼────────┐              ┌─────┼─────────┐
-       │        │        │              │     │         │
-       ▼        ▼        ▼              ▼     ▼         ▼
-   Extract   Chunking  Embedding    Memory  Vector     LLM
-       │        │        │              │     │         │
-       │        │        │              ▼     ▼         ▼
-       │        │        │            Redis Qdrant    Ollama
-       │        │        │                             │
-       └────────┴────────┘                             │
-                │                                      │
-                ▼                                      │
-             Qdrant                                    │
-                                                      │
-                PostgreSQL ◄──── Booking Service ─────┘
